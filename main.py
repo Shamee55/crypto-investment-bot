@@ -66,7 +66,7 @@ async def main():
     scheduler.start()
 
     logger.info("Running initial monitor check...")
-    await monitor_job()
+    asyncio.create_task(monitor_job())
 
     logger.info("Starting dashboard on %s:%d", settings.dashboard_host, settings.dashboard_port)
     config = uvicorn.Config(dashboard_app, host=settings.dashboard_host, port=settings.dashboard_port, log_level="info")
