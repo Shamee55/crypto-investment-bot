@@ -10,7 +10,11 @@ from src.db.database import init_db
 from src.market.monitor import run_monitor, SYMBOL_TO_COINGECKO
 from src.dca.engine import run_dca
 from src.rebalance.engine import analyze_rebalance
-from src.telegram.bot import create_bot_app, send_alert, send_dca_notification, send_rebalance_proposal
+from src.analysis.smart import is_auto_buy_enabled, check_sell_targets
+from src.telegram.bot import (
+    create_bot_app, send_alert, send_dca_notification,
+    send_rebalance_proposal, send_sell_proposal,
+)
 from src.dashboard.app import app as dashboard_app
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
@@ -34,12 +38,21 @@ async def on_rebalance_proposal(trades: list[dict]):
         await send_rebalance_proposal(telegram_app, trades)
 
 
+async def on_sell_proposal(proposal: dict):
+    if telegram_app:
+        await send_sell_proposal(telegram_app, proposal)
+
+
 async def monitor_job():
     symbols = list(SYMBOL_TO_COINGECKO.keys())
     await run_monitor(symbols, on_alert=on_alert)
+    await check_sell_targets(on_sell_proposal=on_sell_proposal)
 
 
 async def dca_job():
+    if not await is_auto_buy_enabled():
+        logger.info("Auto-buy disabled, skipping DCA")
+        return
     await run_dca(on_buy=on_dca_buy)
 
 
