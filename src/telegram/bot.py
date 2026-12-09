@@ -98,12 +98,12 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Comandos:\n"
         "/status - Ver portfólio\n"
         "/prices - Preços atuais\n"
-        "/adddca <SYMBOL> <USDT> <FREQ> - Adicionar DCA\n"
+        "/adddca SYMBOL USDT FREQ - Adicionar DCA\n"
         "/listdca - Listar planos DCA\n"
-        "/stopdca <ID> - Parar plano DCA\n"
-        "/setalert <SYMBOL> <COND> <VALUE> - Criar alerta\n"
+        "/stopdca ID - Parar plano DCA\n"
+        "/setalert SYMBOL COND VALUE - Criar alerta\n"
         "/listalerts - Listar alertas\n"
-        "/settarget <SYMBOL> <PCT> - Definir alocação alvo\n"
+        "/settarget SYMBOL PCT - Definir alocação alvo\n"
         "/targets - Ver alocações alvo\n"
         "/history - Últimas transações\n",
         parse_mode="HTML",
